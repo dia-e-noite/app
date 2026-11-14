@@ -1,56 +1,37 @@
-import { useEffect } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import { Toaster } from "sonner";
+import { FinanceProvider } from "@/context/FinanceContext";
+import { Sidebar } from "@/components/Sidebar";
+import { Topbar } from "@/components/Topbar";
+import { TransactionDialog } from "@/components/TransactionDialog";
+import Dashboard from "@/pages/Dashboard";
+import Transactions from "@/pages/Transactions";
+import Accounts from "@/pages/Accounts";
+import Budgets from "@/pages/Budgets";
 
 function App() {
   return (
-    <div className="App">
+    <FinanceProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
+        <div className="grain min-h-screen bg-[#0B0F17] text-slate-100 flex">
+          <Sidebar />
+          <div className="flex-1 min-w-0 relative z-10">
+            <Topbar />
+            <main className="max-w-7xl mx-auto px-4 sm:px-8 py-8 pb-28 lg:pb-10">
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/transacoes" element={<Transactions />} />
+                <Route path="/contas" element={<Accounts />} />
+                <Route path="/orcamento" element={<Budgets />} />
+              </Routes>
+            </main>
+          </div>
+          <TransactionDialog />
+        </div>
+        <Toaster theme="dark" position="top-right" richColors />
       </BrowserRouter>
-    </div>
+    </FinanceProvider>
   );
 }
 

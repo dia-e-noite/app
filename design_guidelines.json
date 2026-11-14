@@ -1,0 +1,164 @@
+{
+  "project_name": "Gerenciador Financeiro Pessoal (FinFlux PT-BR)",
+  "app_type": "dashboard",
+  "language": "pt-BR",
+  "archetype": "Swiss High-Contrast & Modern Fintech Density",
+  "theme": "dark",
+  "typography": {
+    "heading_font": "Outfit, sans-serif",
+    "body_font": "Plus Jakarta Sans, Inter, sans-serif",
+    "mono_font": "JetBrains Mono, monospace",
+    "font_sources": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+    "scale": {
+      "h1": "text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight",
+      "h2": "text-xl sm:text-2xl font-bold tracking-tight",
+      "h3": "text-lg sm:text-xl font-semibold",
+      "body": "text-sm sm:text-base font-normal leading-relaxed",
+      "small": "text-xs font-medium text-slate-400 uppercase tracking-wider",
+      "tabular_nums": "font-mono font-semibold tabular-nums"
+    }
+  },
+  "colors": {
+    "background": "#0B0F17",
+    "surface_slate": "#111827",
+    "surface_card": "#1E293B",
+    "surface_hover": "#334155",
+    "border": "#1E293B",
+    "border_light": "#334155",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#94A3B8",
+    "text_muted": "#64748B",
+    "primary_accent": "#10B981",
+    "primary_accent_hover": "#059669",
+    "income_green": "#10B981",
+    "expense_red": "#F43F5E",
+    "warning_amber": "#F59E0B",
+    "info_blue": "#3B82F6",
+    "purple_accent": "#8B5CF6",
+    "chart_palette": [
+      "#10B981",
+      "#3B82F6",
+      "#8B5CF6",
+      "#F59E0B",
+      "#EC4899",
+      "#06B6D4",
+      "#F43F5E"
+    ]
+  },
+  "layout": {
+    "mode": "High Density Grid (MODE B)",
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6",
+    "header": "sticky top-0 z-50 backdrop-blur-xl bg-slate-900/80 border-b border-slate-800 px-4 py-3 sm:px-8",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6",
+    "card_style": "bg-slate-900/90 border border-slate-800/80 rounded-xl p-5 shadow-lg hover:border-slate-700/80 transition-all duration-200"
+  },
+  "components_structure": {
+    "header_nav": {
+      "brand": "FinFlux",
+      "tagline": "Gerenciador Financeiro Pessoal",
+      "actions": ["Filtro de Período (Mês/Ano)", "Nova Transação (Modal CTA)", "Toggle de Tema (Simulado)"],
+      "test_ids": {
+        "nav_container": "header-navigation",
+        "new_transaction_btn": "new-transaction-button",
+        "month_selector": "month-filter-selector"
+      }
+    },
+    "kpi_summary_cards": {
+      "items": [
+        {
+          "title": "Saldo Total",
+          "field": "total_balance",
+          "color": "emerald",
+          "test_id": "kpi-total-balance"
+        },
+        {
+          "title": "Receitas do Mês",
+          "field": "monthly_income",
+          "color": "emerald",
+          "test_id": "kpi-monthly-income"
+        },
+        {
+          "title": "Despesas do Mês",
+          "field": "monthly_expense",
+          "color": "rose",
+          "test_id": "kpi-monthly-expense"
+        },
+        {
+          "title": "Balanço Líquido",
+          "field": "net_savings",
+          "color": "indigo",
+          "test_id": "kpi-net-savings"
+        }
+      ]
+    },
+    "charts_section": {
+      "donut_chart": {
+        "title": "Despesas por Categoria",
+        "library": "Recharts (PieChart / Pie / Cell / Tooltip / Legend)",
+        "test_id": "expenses-by-category-chart"
+      },
+      "bar_chart": {
+        "title": "Comparativo Mensal (Receita vs Despesa)",
+        "library": "Recharts (BarChart / Bar / XAxis / YAxis / Tooltip / ResponsiveContainer)",
+        "test_id": "monthly-income-expense-chart"
+      }
+    },
+    "transactions_table": {
+      "title": "Transações",
+      "features": ["Filtro por Tipo (Todas, Receita, Despesa)", "Filtro por Conta/Cartão", "Filtro por Categoria", "Busca rápida", "Adicionar / Editar / Excluir"],
+      "test_ids": {
+        "table": "transactions-table",
+        "search_input": "transaction-search-input",
+        "type_filter": "transaction-type-filter",
+        "account_filter": "transaction-account-filter",
+        "add_button": "add-transaction-button",
+        "row_item": "transaction-row"
+      }
+    },
+    "accounts_cards_widget": {
+      "title": "Minhas Contas e Cartões",
+      "types": ["Conta Corrente", "Conta Poupança", "Cartão de Crédito", "Dinheiro Em Espécie"],
+      "visuals": "Sleek metallic cards with credit limit visual indicator bar & account balances",
+      "test_id": "accounts-cards-section"
+    },
+    "budgets_section": {
+      "title": "Orçamento Mensal por Categoria",
+      "features": ["Barra de progresso por categoria", "Alerta visual de limite excedido (>90% e >100%)", "Edição rápida de orçamento"],
+      "test_ids": {
+        "budget_container": "budgets-list",
+        "budget_item": "budget-category-item",
+        "budget_progress": "budget-progress-bar",
+        "budget_warning": "budget-overlimit-alert"
+      }
+    },
+    "transaction_dialog": {
+      "title": "Nova Transação / Editar Transação",
+      "fields": ["Descrição", "Valor (R$)", "Tipo (Receita/Despesa)", "Categoria", "Conta/Cartão", "Data"],
+      "test_id": "transaction-form-dialog"
+    }
+  },
+  "image_urls": {
+    "credit_card_bg_1": "https://images.unsplash.com/photo-1537724326059-2ea20251b9c8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBjcmVkaXQlMjBjYXJkJTIwZmluYW5jaWFsJTIwbWluaW1hbCUyMGF2YXRhcnxlbnwwfHx8fDE3OTQ2NjE4OTR8MA&ixlib=rb-4.1.0&q=85",
+    "credit_card_bg_2": "https://images.unsplash.com/photo-1687720657052-c026be7f388c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBjcmVkaXQlMjBjYXJkJTIwZmluYW5jaWFsJTIwbWluaW1hbCUyMGF2YXRhcnxlbnwwfHx8fDE3OTQ2NjE4OTR8MA&ixlib=rb-4.1.0&q=85",
+    "user_avatar": "https://images.unsplash.com/photo-1578670812003-60745e2c2ea9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBjcmVkaXQlMjBjYXJkJTIwZmluYW5jaWFsJTIwbWluaW1hbCUyMGF2YXRhcnxlbnwwfHx8fDE3OTQ2NjE4OTR8MA&ixlib=rb-4.1.0&q=85"
+  },
+  "instructions_to_main_agent": [
+    "Ensure all UI text is strictly in Brazilian Portuguese (PT-BR).",
+    "Currency must be formatted in BRL format: 'R$ 1.250,50' using Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).",
+    "Use Javascript (.js / .jsx) components present in /app/frontend/src.",
+    "Do NOT use Space Grotesk font or forbidden teal #1B93A4 / purple #7351B7.",
+    "Use Lucide-React icons (e.g. Wallet, CreditCard, ArrowUpRight, ArrowDownRight, PieChart, TrendingUp, AlertTriangle, Plus, Filter, Trash2, Edit).",
+    "Include pre-loaded seed data (at least 15 transactions, 4 accounts/cards, 8 categories, monthly budgets) so the app feels immediately alive.",
+    "Provide local persistence (localStorage) so user edits, deletions, and new transactions persist across refreshes.",
+    "Add test IDs (`data-testid`) to all interactive elements as mapped in components_structure.",
+    "Leverage Shadcn UI primitives from `/app/frontend/src/components/ui/` (Dialog, Select, Input, Button, Card, Progress, Badge, Tabs, DropdownMenu, Table, Sonner for notifications).",
+    "Use Recharts for rendering spending pie/donut chart and monthly bar chart inside smooth responsive containers."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Use high contrast colors for typography against slate dark backgrounds.",
+    "Never use generic white-box placeholders; style empty states with friendly Portuguese microcopy and action buttons.",
+    "Keep standard micro-interactions on buttons, table rows, and card hovers (scale 1.01, border highlight, transition 200ms).",
+    "Ensure input fields have visible outline/ring on focus (`focus:ring-2 focus:ring-emerald-500`).",
+    "All modals/dialogs must have clear close triggers and background overlay blurs (`backdrop-blur-sm bg-black/60`)."
+  ]
+}
