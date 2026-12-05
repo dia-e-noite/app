@@ -1,24 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "builds": [
-    {
-      "src": "api/index.py",
-      "use": "@vercel/python",
-      "config": { "includeFiles": "backend/**" }
+  "services": {
+    "frontend": {
+      "root": "frontend/"
     },
-    {
-      "src": "frontend/package.json",
-      "use": "@vercel/static-build",
-      "config": { "distDir": "build" }
+    "api": {
+      "root": "backend/",
+      "entrypoint": "server:app"
     }
-  ],
-  "routes": [
-    { "src": "/api/(.*)", "dest": "/api/index.py" },
-    { "src": "/static/(.*)", "dest": "/frontend/static/$1" },
-    {
-      "src": "/(.*\\.(js|css|map|json|txt|ico|png|jpg|jpeg|gif|svg|webp|woff|woff2|ttf|eot))",
-      "dest": "/frontend/$1"
-    },
-    { "src": "/(.*)", "dest": "/frontend/index.html" }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
   ]
 }
