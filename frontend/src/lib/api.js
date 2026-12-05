@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const api = axios.create({ baseURL: `${process.env.REACT_APP_BACKEND_URL}/api` });
+export const api = axios.create({ baseURL: `${process.env.REACT_APP_BACKEND_URL || ""}/api` });
 
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 export const money = (v) => brl.format(v || 0);
