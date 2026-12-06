@@ -16,8 +16,15 @@ from datetime import datetime, timezone, date
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-client = AsyncIOMotorClient(os.environ['MONGO_URL'])
-db = client[os.environ['DB_NAME']]
+MONGO_URL = os.environ.get('MONGO_URL')
+if not MONGO_URL:
+    raise RuntimeError(
+        "MONGO_URL nao definida. Configure a string de conexao do MongoDB "
+        "nas variaveis de ambiente antes de iniciar a API."
+    )
+
+client = AsyncIOMotorClient(MONGO_URL)
+db = client[os.environ.get('DB_NAME', 'jm_financeiro')]
 
 INDEXES: dict[str, list[IndexModel]] = {
     "transactions": [
@@ -333,13 +340,18 @@ async def seed_defaults():
 
 app.include_router(api)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# Frontend e API sao servidos na mesma origem, entao por padrao nenhuma origem
+# externa e liberada. Defina CORS_ORIGINS (lista separada por virgula) somente se
+# algum cliente de outro dominio precisar acessar a API.
+_cors_origins = [o.strip() for o in os.environ.get('CORS_ORIGINS', '').split(',') if o.strip()]
+if _cors_origins:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_credentials=True,
+        allow_origins=_cors_origins,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 
