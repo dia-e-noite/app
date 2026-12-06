@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Somente leitura: o workflow nao escreve no repositorio.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend - testes das rotas /api
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 3.12 e a versao que a Vercel usa na funcao. Testar em outra esconderia
+      # quebras que so aparecem em producao.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+
+      - name: Instalar dependencias
+        working-directory: backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      # Sobe o FastAPI de verdade por ASGI contra um MongoDB em memoria
+      # (mongomock-motor), entao cobre roteamento, validacao do Pydantic e as
+      # queries do Motor sem precisar de banco nenhum no runner.
+      - name: pytest
+        working-directory: backend
+        run: python -m pytest tests/ -v
+
+  frontend:
+    name: Frontend - build de producao
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: yarn
+          cache-dependency-path: frontend/yarn.lock
+
+      - name: Instalar dependencias
+        working-directory: frontend
+        run: yarn install --frozen-lockfile
+
+      - name: Build
+        working-directory: frontend
+        env:
+          # Warning nao deve derrubar o build; quem derruba e erro de verdade.
+          CI: false
+          NODE_ENV: production
+        run: yarn build
+
+      # Guarda de regressao. O index.html ja carregou emergent-main.js e
+      # PostHog com gravacao de sessao ligada, enviando a terceiros os dados
+      # financeiros digitados pelo usuario. Se isso voltar, o CI reprova.
+      - name: Nenhum rastreamento de terceiros no bundle
+        working-directory: frontend
+        run: |
+          PADRAO='assets\.emergent\.sh|ap\.emergent\.sh|posthog|phc_[A-Za-z0-9]{20}'
+          falhou=0
+          for alvo in public/index.html build; do
+            if grep -rolE "$PADRAO" "$alvo" 2>/dev/null | grep -q .; then
+              echo "::error::Rastreamento de terceiros encontrado em $alvo:"
+              grep -rolE "$PADRAO" "$alvo"
+              falhou=1
+            fi
+          done
+          if [ "$falhou" -eq 1 ]; then
+            exit 1
+          fi
+          echo "OK: nenhuma referencia a emergent.sh nem ao PostHog."
